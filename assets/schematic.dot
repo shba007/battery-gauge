@@ -1,0 +1,26 @@
+// battery-gauge: wiring schematic. Edit this file, then re-render:
+//   dot -Tsvg assets/schematic.dot -o assets/schematic.svg
+// Legend: blue = logic signal, red = power, black = ground, orange = motor, purple dashed = wireless.
+digraph schematic {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.9, fontname="Helvetica", labelloc=t, fontsize=18, label=<<b>battery-gauge</b>>];
+  node  [shape=plain, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=10, penwidth=1.8, arrowsize=0.7, dir=none];
+  bat [shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#6b7280", label=<<b>Battery</b><br/>+ / −>, margin="0.2,0.12"];
+  r1 [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="5" bgcolor="#e5e7eb" style="rounded">
+    <tr><td><b>R1</b></td></tr><tr><td port="a" align="left">in</td></tr><tr><td port="b" align="left">out</td></tr></table>>];
+  r2 [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="5" bgcolor="#e5e7eb" style="rounded">
+    <tr><td><b>R2</b></td></tr><tr><td port="a" align="left">in</td></tr><tr><td port="b" align="left">out</td></tr></table>>];
+  tap [shape=ellipse, style="rounded,filled", fillcolor="#f3f4f6", color="#6b7280", label=<<b>divider tap</b>>, margin="0.2,0.12"];
+  esp [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="5" bgcolor="#1f2937" style="rounded">
+    <tr><td><font color="white"><b>ESP32 DevKit</b></font></td></tr><tr><td port="g34" align="left" bgcolor="#2563eb"><font color="white">GPIO34 · ADC1_CH6 (input-only)</font></td></tr><tr><td port="gnd" align="left" bgcolor="#4b5563"><font color="white">GND</font></td></tr><tr><td port="usb" align="left" bgcolor="#b91c1c"><font color="white">USB 5 V</font></td></tr></table>>];
+  usb [shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#6b7280", label=<<b>USB / charger</b><br/>powers the ESP32>, margin="0.2,0.12"];
+  web [shape=box, style="rounded,filled", fillcolor="#e0e7ff", color="#6b7280", label=<<b>Web gauge</b><br/>WebSocket {"battery": 87} every 500 ms>, margin="0.2,0.12"];
+  bat -> r1:a [color="#dc2626", label="+"];
+  r1:b -> tap [color="#2563eb"];
+  tap -> r2:a [color="#2563eb"];
+  tap -> esp:g34 [color="#2563eb", label="ADC raw 430–600"];
+  r2:b -> bat [color="#111827", label="−"];
+  esp:gnd -> bat [color="#111827", label="common GND", constraint=false];
+  usb -> esp:usb [color="#dc2626"];
+  esp -> web [color="#7c3aed", style=dashed, dir=forward, label="Wi-Fi"];
+}
