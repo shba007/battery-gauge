@@ -1,6 +1,10 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Jura:wght@700&display=swap");
 
-@theme {
-  --font-sans: "Jura", ui-sans-serif, system-ui, sans-serif;
+
+/* Hide scrollbars everywhere; scrolling still works. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
 }

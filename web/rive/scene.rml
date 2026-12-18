@@ -1,0 +1,851 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:100" viewModelId="0:200" viewModelInstanceId="0:201"
+              styleId="0:5" width="420" height="820" name="BatteryDashboard" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <!-- ============================================================ -->
+        <!-- TOP HIT TARGETS (invisible click overlays for all 5 cards)   -->
+        <!-- ============================================================ -->
+        <Shape x="210" y="134" name="HitHeroCard" id="0:950">
+            <Rectangle width="380" height="228" originX="0.5" originY="0.5" cornerRadiusTL="30" name="P"/>
+            <Fill name="F"><SolidColor colorValue="00FFFFFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="118" y="331" name="HitCurrentTile" id="0:951">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Fill name="F"><SolidColor colorValue="00FFFFFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="302" y="331" name="HitVoltageTile" id="0:952">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Fill name="F"><SolidColor colorValue="00FFFFFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="118" y="451" name="HitTempTile" id="0:953">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Fill name="F"><SolidColor colorValue="00FFFFFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="302" y="451" name="HitPowerTile" id="0:954">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Fill name="F"><SolidColor colorValue="00FFFFFF" name="C"/></Fill>
+        </Shape>
+
+        <!-- Active Selection Rings (subtle border highlight on selected metric card) -->
+        <Shape x="210" y="134" opacity="1" name="SelRingHero" id="0:960">
+            <Rectangle width="380" height="228" originX="0.5" originY="0.5" cornerRadiusTL="30" name="P"/>
+            <Stroke thickness="1.5" name="S"><SolidColor colorValue="773B82F6" name="C"/></Stroke>
+        </Shape>
+        <Shape x="118" y="331" opacity="0" name="SelRingCurrent" id="0:961">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Stroke thickness="1.5" name="S"><SolidColor colorValue="CC38BDF8" name="C"/></Stroke>
+        </Shape>
+        <Shape x="302" y="331" opacity="0" name="SelRingVoltage" id="0:962">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Stroke thickness="1.5" name="S"><SolidColor colorValue="CCA78BFA" name="C"/></Stroke>
+        </Shape>
+        <Shape x="118" y="451" opacity="0" name="SelRingTemp" id="0:963">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Stroke thickness="1.5" name="S"><SolidColor colorValue="CCFB923C" name="C"/></Stroke>
+        </Shape>
+        <Shape x="302" y="451" opacity="0" name="SelRingPower" id="0:964">
+            <Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/>
+            <Stroke thickness="1.5" name="S"><SolidColor colorValue="CC34D399" name="C"/></Stroke>
+        </Shape>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: TOP HERO HORIZONTAL GLOWING BATTERY CARD          -->
+        <!-- ============================================================ -->
+        <Shape x="42" y="178" name="TrackClipMask" id="0:38">
+            <Rectangle width="336" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="TrackMaskPath" id="0:39"/>
+        </Shape>
+
+        <Shape x="168" y="178" name="BarIndicatorPill" id="0:50">
+            <DataBindContext sourcePathIds="0:200-0:210" propertyKey="13" converterId="0:308"/>
+            <DataBindContext sourcePathIds="0:200-0:210" propertyKey="18" converterId="0:311"/>
+            <Rectangle width="4" height="38" originX="0.5" originY="0.5" cornerRadiusTL="2" name="PillPath" id="0:51"/>
+            <Fill name="PillFill"><SolidColor colorValue="FFDCDCE0" name="PillColor" id="0:52"/></Fill>
+        </Shape>
+
+        <Shape x="42" y="178" name="BatteryFillBar" id="0:40">
+            <ClippingShape sourceId="0:38" name="TrackClip"/>
+            <Rectangle width="252" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="FillBarPath" id="0:41">
+                <DataBindContext sourcePathIds="0:200-0:210" propertyKey="20" converterId="0:303"/>
+            </Rectangle>
+            <Fill name="BarSurfaceFill"><SolidColor colorValue="FFF3F3F6" name="BarSurfaceColor" id="0:48"/></Fill>
+        </Shape>
+
+        <Node name="GlowVisibility" id="0:46">
+            <DataBindContext sourcePathIds="0:200-0:210" propertyKey="18" converterId="0:312"/>
+
+            <Shape x="42" y="178" opacity="0.92" name="GlowWhite" id="0:42">
+                <Rectangle width="252" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="GlowWhitePath" id="0:43">
+                    <DataBindContext sourcePathIds="0:200-0:210" propertyKey="20" converterId="0:303"/>
+                </Rectangle>
+                <Stroke thickness="34" join="round" name="GW12"><SolidColor colorValue="04FFFFFF" name="GWC12"/></Stroke>
+                <Stroke thickness="29" join="round" name="GW11"><SolidColor colorValue="06FFFFFF" name="GWC11"/></Stroke>
+                <Stroke thickness="24" join="round" name="GW10"><SolidColor colorValue="08FFFFFF" name="GWC10"/></Stroke>
+                <Stroke thickness="20" join="round" name="GW9"><SolidColor colorValue="0BFFFFFF" name="GWC9"/></Stroke>
+                <Stroke thickness="16" join="round" name="GW8"><SolidColor colorValue="0EFFFFFF" name="GWC8"/></Stroke>
+                <Stroke thickness="13" join="round" name="GW7"><SolidColor colorValue="12FFFFFF" name="GWC7"/></Stroke>
+                <Stroke thickness="10" join="round" name="GW6"><SolidColor colorValue="17FFFFFF" name="GWC6"/></Stroke>
+                <Stroke thickness="7.5" join="round" name="GW5"><SolidColor colorValue="1DFFFFFF" name="GWC5"/></Stroke>
+                <Stroke thickness="5.5" join="round" name="GW4"><SolidColor colorValue="24FFFFFF" name="GWC4"/></Stroke>
+                <Stroke thickness="3.8" join="round" name="GW3"><SolidColor colorValue="2DFFFFFF" name="GWC3"/></Stroke>
+                <Stroke thickness="2.2" join="round" name="GW2"><SolidColor colorValue="38FFFFFF" name="GWC2"/></Stroke>
+                <Stroke thickness="1" join="round" name="GW1"><SolidColor colorValue="48FFFFFF" name="GWC1"/></Stroke>
+            </Shape>
+
+            <Shape x="42" y="178" opacity="0" name="GlowRed" id="0:60">
+                <Rectangle width="252" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="GlowRedPath" id="0:61">
+                    <DataBindContext sourcePathIds="0:200-0:210" propertyKey="20" converterId="0:303"/>
+                </Rectangle>
+                <Stroke thickness="34" join="round" name="GR12"><SolidColor colorValue="04FF4D4D" name="GRC12"/></Stroke>
+                <Stroke thickness="29" join="round" name="GR11"><SolidColor colorValue="06FF4D4D" name="GRC11"/></Stroke>
+                <Stroke thickness="24" join="round" name="GR10"><SolidColor colorValue="08FF4D4D" name="GRC10"/></Stroke>
+                <Stroke thickness="20" join="round" name="GR9"><SolidColor colorValue="0BFF4D4D" name="GRC9"/></Stroke>
+                <Stroke thickness="16" join="round" name="GR8"><SolidColor colorValue="0FFF4D4D" name="GRC8"/></Stroke>
+                <Stroke thickness="13" join="round" name="GR7"><SolidColor colorValue="14FF4D4D" name="GRC7"/></Stroke>
+                <Stroke thickness="10" join="round" name="GR6"><SolidColor colorValue="1AFF4D4D" name="GRC6"/></Stroke>
+                <Stroke thickness="7.5" join="round" name="GR5"><SolidColor colorValue="22FF4D4D" name="GRC5"/></Stroke>
+                <Stroke thickness="5.5" join="round" name="GR4"><SolidColor colorValue="2CFF4D4D" name="GRC4"/></Stroke>
+                <Stroke thickness="3.8" join="round" name="GR3"><SolidColor colorValue="38FF4D4D" name="GRC3"/></Stroke>
+                <Stroke thickness="2.2" join="round" name="GR2"><SolidColor colorValue="48FF4D4D" name="GRC2"/></Stroke>
+                <Stroke thickness="1" join="round" name="GR1"><SolidColor colorValue="5CFF4D4D" name="GRC1"/></Stroke>
+            </Shape>
+
+            <Shape x="42" y="178" opacity="0" name="GlowGreen" id="0:62">
+                <Rectangle width="252" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="GlowGreenPath" id="0:63">
+                    <DataBindContext sourcePathIds="0:200-0:210" propertyKey="20" converterId="0:303"/>
+                </Rectangle>
+                <Stroke thickness="34" join="round" name="GG12"><SolidColor colorValue="0434D399" name="GGC12"/></Stroke>
+                <Stroke thickness="29" join="round" name="GG11"><SolidColor colorValue="0634D399" name="GGC11"/></Stroke>
+                <Stroke thickness="24" join="round" name="GG10"><SolidColor colorValue="0834D399" name="GGC10"/></Stroke>
+                <Stroke thickness="20" join="round" name="GG9"><SolidColor colorValue="0B34D399" name="GGC9"/></Stroke>
+                <Stroke thickness="16" join="round" name="GG8"><SolidColor colorValue="0F34D399" name="GGC8"/></Stroke>
+                <Stroke thickness="13" join="round" name="GG7"><SolidColor colorValue="1434D399" name="GGC7"/></Stroke>
+                <Stroke thickness="10" join="round" name="GG6"><SolidColor colorValue="1A34D399" name="GGC6"/></Stroke>
+                <Stroke thickness="7.5" join="round" name="GG5"><SolidColor colorValue="2234D399" name="GGC5"/></Stroke>
+                <Stroke thickness="5.5" join="round" name="GG4"><SolidColor colorValue="2A34D399" name="GGC4"/></Stroke>
+                <Stroke thickness="3.8" join="round" name="GG3"><SolidColor colorValue="3634D399" name="GGC3"/></Stroke>
+                <Stroke thickness="2.2" join="round" name="GG2"><SolidColor colorValue="4434D399" name="GGC2"/></Stroke>
+                <Stroke thickness="1" join="round" name="GG1"><SolidColor colorValue="5534D399" name="GGC1"/></Stroke>
+            </Shape>
+        </Node>
+
+        <Shape x="42" y="178" opacity="0" name="TrackAlertOutline" id="0:64">
+            <Rectangle width="336" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="TrackAlertPath" id="0:65"/>
+            <Stroke thickness="2" name="TrackAlertStroke"><SolidColor colorValue="CCFF4D4D" name="TrackAlertColor"/></Stroke>
+        </Shape>
+
+        <Shape x="42" y="178" name="BatteryTrack" id="0:35">
+            <Rectangle width="336" height="92" originX="0" originY="0.5" cornerRadiusTL="20" name="TrackPath" id="0:36"/>
+            <Fill name="TrackFill"><SolidColor colorValue="FF2E2E32" name="TrackColor"/></Fill>
+        </Shape>
+
+        <Text x="44" y="114" sizingValue="autoWidth" originX="0" originY="0.5" name="Label0" id="0:34">
+            <TextStylePaint fontSize="13" fontAssetId="0:402" name="ScaleStyle0" id="0:37"><Fill name="F"><SolidColor colorValue="FF828288" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:37" text="0" name="Run0"/>
+        </Text>
+        <Text x="210" y="114" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label50" id="0:32">
+            <TextStylePaint fontSize="13" fontAssetId="0:402" name="ScaleStyle50" id="0:33"><Fill name="F"><SolidColor colorValue="FF828288" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:33" text="50" name="Run50"/>
+        </Text>
+        <Text x="376" y="114" sizingValue="autoWidth" originX="1" originY="0.5" name="Label100" id="0:30">
+            <TextStylePaint fontSize="13" fontAssetId="0:402" name="ScaleStyle100" id="0:31"><Fill name="F"><SolidColor colorValue="FF828288" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:31" text="100" name="Run100"/>
+        </Text>
+
+        <Shape x="50" y="53" opacity="1" name="ChargingBolt" id="0:20">
+            <PointsPath isClosed="true" isClockwise="true" name="BoltPath">
+                <StraightVertex x="2.5" y="-11"/><StraightVertex x="-7" y="1.2"/><StraightVertex x="0" y="1.2"/>
+                <StraightVertex x="-2.5" y="11"/><StraightVertex x="7" y="-1.2"/><StraightVertex x="0" y="-1.2"/>
+            </PointsPath>
+            <Fill name="BoltFill"><SolidColor colorValue="FF828288" name="BoltColor" id="0:21"/></Fill>
+        </Shape>
+
+        <Shape x="50" y="53" opacity="0" name="FullCheckIcon" id="0:66">
+            <PointsPath isClosed="false" isClockwise="true" name="CheckPath">
+                <StraightVertex x="-7" y="0"/><StraightVertex x="-2" y="5"/><StraightVertex x="7.5" y="-5"/>
+            </PointsPath>
+            <Stroke thickness="2.6" cap="round" join="round" name="CheckStroke"><SolidColor colorValue="FF34D399" name="CheckColor"/></Stroke>
+        </Shape>
+
+        <Node x="50" y="53" opacity="0" name="WarningIcon" id="0:67">
+            <Shape x="0" y="-3" name="WarnBar">
+                <Rectangle width="3" height="10" originX="0.5" originY="0.5" cornerRadiusTL="1.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFFF524A" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="6" name="WarnDot">
+                <Ellipse width="3.5" height="3.5" originX="0.5" originY="0.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFFF524A" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <Text x="68" y="42" sizingValue="autoWidth" name="StatusLabel" id="0:22">
+            <TextStylePaint fontSize="19" fontAssetId="0:400" name="StatusStyle" id="0:23">
+                <Fill name="Fill"><SolidColor colorValue="FF7A7A80" name="StatusColor" id="0:29"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="0:23" text="Charging..." name="StatusRun" id="0:24">
+                <DataBindContext sourcePathIds="0:200-0:212" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <Text x="42" y="70" sizingValue="autoWidth" name="BatteryReadout" id="0:25">
+            <TextStylePaint fontSize="24" fontAssetId="0:401" name="ReadoutStyle" id="0:26">
+                <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="Color"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="0:26" text="75" name="PercentRun" id="0:27">
+                <DataBindContext sourcePathIds="0:200-0:210" propertyKey="268" converterId="0:314"/>
+            </TextValueRun>
+            <TextValueRun styleId="0:26" text="% • " name="SeparatorRun"/>
+            <TextValueRun styleId="0:26" text="22 min left" name="DetailRun" id="0:28">
+                <DataBindContext sourcePathIds="0:200-0:213" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <Shape x="210" y="134" name="HeroCard" id="0:10">
+            <Rectangle width="380" height="228" originX="0.5" originY="0.5" cornerRadiusTL="30" name="HeroCardPath" id="0:11"/>
+            <Fill name="HeroCardFill"><SolidColor colorValue="FF161618" name="HeroCardColor"/></Fill>
+        </Shape>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: TELEMETRY GRID (CURRENT, VOLTAGE, TEMP, POWER)    -->
+        <!-- ============================================================ -->
+        <!-- Tile 1: Current (mA) -->
+        <Shape x="50" y="364" name="CurrentBarFill" id="0:700">
+            <Rectangle width="84" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P">
+                <DataBindContext sourcePathIds="0:200-0:220" propertyKey="20" converterId="0:320"/>
+            </Rectangle>
+            <Fill name="F"><SolidColor colorValue="FF38BDF8" name="C"/></Fill>
+        </Shape>
+        <Shape x="50" y="364" name="CurrentBarTrack">
+            <Rectangle width="136" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF2C2C30" name="C"/></Fill>
+        </Shape>
+        <Text x="50" y="318" sizingValue="autoWidth" name="CurrentValueText">
+            <TextStylePaint fontSize="22" fontAssetId="0:401" name="S1" id="0:701"><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></TextStylePaint>
+            <TextStylePaint fontSize="13" fontAssetId="0:400" name="S2" id="0:702"><Fill name="F"><SolidColor colorValue="FF8E8E93" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:701" text="2450" name="R1"><DataBindContext sourcePathIds="0:200-0:220" propertyKey="268" converterId="0:306"/></TextValueRun>
+            <TextValueRun styleId="0:702" text=" mA" name="R2"/>
+        </Text>
+        <Shape x="54" y="298" name="CurrentDot"><Ellipse width="7" height="7" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="FF38BDF8" name="C"/></Fill></Shape>
+        <Text x="66" y="291" sizingValue="autoWidth" name="CurrentLabel">
+            <TextStylePaint fontSize="11" fontAssetId="0:401" name="S" id="0:703"><Fill name="F"><SolidColor colorValue="FF8A8A90" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:703" text="CURRENT" name="R"/>
+        </Text>
+        <Shape x="118" y="331" name="CurrentTileBg"><Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/><Fill name="F"><SolidColor colorValue="FF202024" name="C"/></Fill></Shape>
+
+        <!-- Tile 2: Voltage (V) -->
+        <Shape x="234" y="364" name="VoltageBarFill" id="0:710">
+            <Rectangle width="112" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P">
+                <DataBindContext sourcePathIds="0:200-0:221" propertyKey="20" converterId="0:321"/>
+            </Rectangle>
+            <Fill name="F"><SolidColor colorValue="FFA78BFA" name="C"/></Fill>
+        </Shape>
+        <Shape x="234" y="364" name="VoltageBarTrack">
+            <Rectangle width="136" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF2C2C30" name="C"/></Fill>
+        </Shape>
+        <Text x="234" y="318" sizingValue="autoWidth" name="VoltageValueText">
+            <TextStylePaint fontSize="22" fontAssetId="0:401" name="S1" id="0:711"><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></TextStylePaint>
+            <TextStylePaint fontSize="13" fontAssetId="0:400" name="S2" id="0:712"><Fill name="F"><SolidColor colorValue="FF8E8E93" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:711" text="4.24" name="R1"><DataBindContext sourcePathIds="0:200-0:221" propertyKey="268" converterId="0:325"/></TextValueRun>
+            <TextValueRun styleId="0:712" text=" V" name="R2"/>
+        </Text>
+        <Shape x="238" y="298" name="VoltageDot"><Ellipse width="7" height="7" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="FFA78BFA" name="C"/></Fill></Shape>
+        <Text x="250" y="291" sizingValue="autoWidth" name="VoltageLabel">
+            <TextStylePaint fontSize="11" fontAssetId="0:401" name="S" id="0:713"><Fill name="F"><SolidColor colorValue="FF8A8A90" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:713" text="VOLTAGE" name="R"/>
+        </Text>
+        <Shape x="302" y="331" name="VoltageTileBg"><Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/><Fill name="F"><SolidColor colorValue="FF202024" name="C"/></Fill></Shape>
+
+        <!-- Tile 3: Temperature (°C) -->
+        <Shape x="50" y="484" name="TempBarFill" id="0:720">
+            <Rectangle width="65" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P">
+                <DataBindContext sourcePathIds="0:200-0:222" propertyKey="20" converterId="0:322"/>
+            </Rectangle>
+            <Fill name="F"><SolidColor colorValue="FFFB923C" name="C"/></Fill>
+        </Shape>
+        <Shape x="50" y="484" name="TempBarTrack">
+            <Rectangle width="136" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF2C2C30" name="C"/></Fill>
+        </Shape>
+        <Text x="50" y="438" sizingValue="autoWidth" name="TempValueText">
+            <TextStylePaint fontSize="22" fontAssetId="0:401" name="S1" id="0:721"><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></TextStylePaint>
+            <TextStylePaint fontSize="13" fontAssetId="0:400" name="S2" id="0:722"><Fill name="F"><SolidColor colorValue="FF8E8E93" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:721" text="34.2" name="R1"><DataBindContext sourcePathIds="0:200-0:222" propertyKey="268" converterId="0:326"/></TextValueRun>
+            <TextValueRun styleId="0:722" text=" °C" name="R2"/>
+        </Text>
+        <Shape x="54" y="418" name="TempDot"><Ellipse width="7" height="7" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="FFFB923C" name="C"/></Fill></Shape>
+        <Text x="66" y="411" sizingValue="autoWidth" name="TempLabel">
+            <TextStylePaint fontSize="11" fontAssetId="0:401" name="S" id="0:723"><Fill name="F"><SolidColor colorValue="FF8A8A90" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:723" text="TEMPERATURE" name="R"/>
+        </Text>
+        <Shape x="118" y="451" name="TempTileBg"><Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/><Fill name="F"><SolidColor colorValue="FF202024" name="C"/></Fill></Shape>
+
+        <!-- Tile 4: Power & Health -->
+        <Shape x="234" y="484" name="HealthBarFill" id="0:730">
+            <Rectangle width="130" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P">
+                <DataBindContext sourcePathIds="0:200-0:224" propertyKey="20" converterId="0:323"/>
+            </Rectangle>
+            <Fill name="F"><SolidColor colorValue="FF34D399" name="C"/></Fill>
+        </Shape>
+        <Shape x="234" y="484" name="HealthBarTrack">
+            <Rectangle width="136" height="6" originX="0" originY="0.5" cornerRadiusTL="3" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF2C2C30" name="C"/></Fill>
+        </Shape>
+        <Text x="234" y="458" sizingValue="autoWidth" name="HealthSubText">
+            <TextStylePaint fontSize="11" fontAssetId="0:400" name="S" id="0:734"><Fill name="F"><SolidColor colorValue="FF9A9AA2" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:734" text="96" name="R1"><DataBindContext sourcePathIds="0:200-0:224" propertyKey="268" converterId="0:306"/></TextValueRun>
+            <TextValueRun styleId="0:734" text="% health • " name="R2"/>
+            <TextValueRun styleId="0:734" text="142" name="R3"><DataBindContext sourcePathIds="0:200-0:225" propertyKey="268" converterId="0:306"/></TextValueRun>
+            <TextValueRun styleId="0:734" text=" cyc" name="R4"/>
+        </Text>
+        <Text x="234" y="429" sizingValue="autoWidth" name="PowerValueText">
+            <TextStylePaint fontSize="22" fontAssetId="0:401" name="S1" id="0:731"><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></TextStylePaint>
+            <TextStylePaint fontSize="13" fontAssetId="0:400" name="S2" id="0:732"><Fill name="F"><SolidColor colorValue="FF8E8E93" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:731" text="10.4" name="R1"><DataBindContext sourcePathIds="0:200-0:223" propertyKey="268" converterId="0:326"/></TextValueRun>
+            <TextValueRun styleId="0:732" text=" W" name="R2"/>
+        </Text>
+        <Shape x="238" y="418" name="PowerDot"><Ellipse width="7" height="7" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="FF34D399" name="C"/></Fill></Shape>
+        <Text x="250" y="411" sizingValue="autoWidth" name="PowerLabel">
+            <TextStylePaint fontSize="11" fontAssetId="0:401" name="S" id="0:733"><Fill name="F"><SolidColor colorValue="FF8A8A90" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:733" text="POWER &amp; HEALTH" name="R"/>
+        </Text>
+        <Shape x="302" y="451" name="PowerTileBg"><Rectangle width="168" height="106" originX="0.5" originY="0.5" cornerRadiusTL="20" name="P"/><Fill name="F"><SolidColor colorValue="FF202024" name="C"/></Fill></Shape>
+
+        <Shape x="210" y="391" name="TelemetryCard">
+            <Rectangle width="380" height="254" originX="0.5" originY="0.5" cornerRadiusTL="28" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+        </Shape>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: INTERACTIVE 5-METRIC SWITCHABLE GRAPH CARD        -->
+        <!-- ============================================================ -->
+
+        <!-- GRAPH 1: BATTERY LEVEL (%) — Blue -->
+        <Node opacity="1" name="ChartBatteryGroup" id="0:900">
+            <Shape x="334" y="660" name="BatteryNowDot" id="0:800">
+                <DataBindContext sourcePathIds="0:200-0:210" propertyKey="14" converterId="0:324"/>
+                <Ellipse width="11" height="11" originX="0.5" originY="0.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+                <Stroke thickness="2.8" name="S"><SolidColor colorValue="FF3B82F6" name="C" id="0:801"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="BatteryCurveLine">
+                <PointsPath isClosed="false" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="632"/><StraightVertex x="96" y="640"/><StraightVertex x="154" y="646"/>
+                    <StraightVertex x="216" y="652"><DataBindContext sourcePathIds="0:200-0:210" propertyKey="25" converterId="0:327"/></StraightVertex>
+                    <StraightVertex x="278" y="657"><DataBindContext sourcePathIds="0:200-0:210" propertyKey="25" converterId="0:328"/></StraightVertex>
+                    <StraightVertex x="334" y="660"><DataBindContext sourcePathIds="0:200-0:210" propertyKey="25" converterId="0:324"/></StraightVertex>
+                </PointsPath>
+                <Stroke thickness="2.5" cap="round" join="round" name="S"><SolidColor colorValue="FF3B82F6" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="BatteryCurveArea">
+                <PointsPath isClosed="true" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="632"/><StraightVertex x="96" y="640"/><StraightVertex x="154" y="646"/>
+                    <StraightVertex x="216" y="652"><DataBindContext sourcePathIds="0:200-0:210" propertyKey="25" converterId="0:327"/></StraightVertex>
+                    <StraightVertex x="278" y="657"><DataBindContext sourcePathIds="0:200-0:210" propertyKey="25" converterId="0:328"/></StraightVertex>
+                    <StraightVertex x="334" y="660"><DataBindContext sourcePathIds="0:200-0:210" propertyKey="25" converterId="0:324"/></StraightVertex>
+                    <StraightVertex x="334" y="756"/><StraightVertex x="42" y="756"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startX="0" startY="628" endX="0" endY="756" name="G"><GradientStop colorValue="553B82F6" position="0"/><GradientStop colorValue="053B82F6" position="1"/></LinearGradient></Fill>
+            </Shape>
+            <Text x="344" y="628" sizingValue="autoWidth" originX="0" originY="0.5" name="B_A100"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:901"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:901" text="100%" name="R"/></Text>
+            <Text x="344" y="660" sizingValue="autoWidth" originX="0" originY="0.5" name="B_A75"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:902"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:902" text="75%" name="R"/></Text>
+            <Text x="344" y="692" sizingValue="autoWidth" originX="0" originY="0.5" name="B_A50"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:903"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:903" text="50%" name="R"/></Text>
+            <Text x="344" y="724" sizingValue="autoWidth" originX="0" originY="0.5" name="B_A25"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:904"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:904" text="25%" name="R"/></Text>
+            <Text x="344" y="756" sizingValue="autoWidth" originX="0" originY="0.5" name="B_A0"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:905"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:905" text="0%" name="R"/></Text>
+            <Text x="378" y="552" sizingValue="autoWidth" originX="1" originY="0" name="B_Badge"><TextStylePaint fontSize="12" fontAssetId="0:401" name="S" id="0:906"><Fill name="F"><SolidColor colorValue="FF3B82F6" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:906" text="Battery Level" name="R"/></Text>
+        </Node>
+
+        <!-- GRAPH 2: BATTERY CURRENT (mA) — Cyan -->
+        <Node opacity="0" name="ChartCurrentGroup" id="0:910">
+            <Shape x="334" y="693" name="CurrentNowDot">
+                <DataBindContext sourcePathIds="0:200-0:220" propertyKey="14" converterId="0:330"/>
+                <Ellipse width="11" height="11" originX="0.5" originY="0.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+                <Stroke thickness="2.8" name="S"><SolidColor colorValue="FF38BDF8" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="CurrentCurveLine">
+                <PointsPath isClosed="false" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="732"/><StraightVertex x="96" y="718"/><StraightVertex x="154" y="684"/>
+                    <StraightVertex x="216" y="676"/><StraightVertex x="278" y="688"/>
+                    <StraightVertex x="334" y="693"><DataBindContext sourcePathIds="0:200-0:220" propertyKey="25" converterId="0:330"/></StraightVertex>
+                </PointsPath>
+                <Stroke thickness="2.5" cap="round" join="round" name="S"><SolidColor colorValue="FF38BDF8" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="CurrentCurveArea">
+                <PointsPath isClosed="true" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="732"/><StraightVertex x="96" y="718"/><StraightVertex x="154" y="684"/>
+                    <StraightVertex x="216" y="676"/><StraightVertex x="278" y="688"/>
+                    <StraightVertex x="334" y="693"><DataBindContext sourcePathIds="0:200-0:220" propertyKey="25" converterId="0:330"/></StraightVertex>
+                    <StraightVertex x="334" y="756"/><StraightVertex x="42" y="756"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startX="0" startY="628" endX="0" endY="756" name="G"><GradientStop colorValue="5538BDF8" position="0"/><GradientStop colorValue="0538BDF8" position="1"/></LinearGradient></Fill>
+            </Shape>
+            <Text x="344" y="628" sizingValue="autoWidth" originX="0" originY="0.5" name="C_A4"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:911"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:911" text="5.0A" name="R"/></Text>
+            <Text x="344" y="660" sizingValue="autoWidth" originX="0" originY="0.5" name="C_A3"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:912"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:912" text="3.8A" name="R"/></Text>
+            <Text x="344" y="692" sizingValue="autoWidth" originX="0" originY="0.5" name="C_A2"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:913"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:913" text="2.5A" name="R"/></Text>
+            <Text x="344" y="724" sizingValue="autoWidth" originX="0" originY="0.5" name="C_A1"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:914"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:914" text="1.3A" name="R"/></Text>
+            <Text x="344" y="756" sizingValue="autoWidth" originX="0" originY="0.5" name="C_A0"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:915"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:915" text="0A" name="R"/></Text>
+            <Text x="378" y="552" sizingValue="autoWidth" originX="1" originY="0" name="C_Badge"><TextStylePaint fontSize="12" fontAssetId="0:401" name="S" id="0:916"><Fill name="F"><SolidColor colorValue="FF38BDF8" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:916" text="Current (mA)" name="R"/></Text>
+        </Node>
+
+        <!-- GRAPH 3: BATTERY VOLTAGE (V) — Violet -->
+        <Node opacity="0" name="ChartVoltageGroup" id="0:920">
+            <Shape x="334" y="650" name="VoltageNowDot">
+                <DataBindContext sourcePathIds="0:200-0:221" propertyKey="14" converterId="0:331"/>
+                <Ellipse width="11" height="11" originX="0.5" originY="0.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+                <Stroke thickness="2.8" name="S"><SolidColor colorValue="FFA78BFA" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="VoltageCurveLine">
+                <PointsPath isClosed="false" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="688"/><StraightVertex x="96" y="680"/><StraightVertex x="154" y="670"/>
+                    <StraightVertex x="216" y="662"/><StraightVertex x="278" y="654"/>
+                    <StraightVertex x="334" y="650"><DataBindContext sourcePathIds="0:200-0:221" propertyKey="25" converterId="0:331"/></StraightVertex>
+                </PointsPath>
+                <Stroke thickness="2.5" cap="round" join="round" name="S"><SolidColor colorValue="FFA78BFA" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="VoltageCurveArea">
+                <PointsPath isClosed="true" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="688"/><StraightVertex x="96" y="680"/><StraightVertex x="154" y="670"/>
+                    <StraightVertex x="216" y="662"/><StraightVertex x="278" y="654"/>
+                    <StraightVertex x="334" y="650"><DataBindContext sourcePathIds="0:200-0:221" propertyKey="25" converterId="0:331"/></StraightVertex>
+                    <StraightVertex x="334" y="756"/><StraightVertex x="42" y="756"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startX="0" startY="628" endX="0" endY="756" name="G"><GradientStop colorValue="55A78BFA" position="0"/><GradientStop colorValue="05A78BFA" position="1"/></LinearGradient></Fill>
+            </Shape>
+            <Text x="344" y="628" sizingValue="autoWidth" originX="0" originY="0.5" name="V_A4"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:921"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:921" text="4.5V" name="R"/></Text>
+            <Text x="344" y="660" sizingValue="autoWidth" originX="0" originY="0.5" name="V_A3"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:922"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:922" text="4.1V" name="R"/></Text>
+            <Text x="344" y="692" sizingValue="autoWidth" originX="0" originY="0.5" name="V_A2"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:923"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:923" text="3.8V" name="R"/></Text>
+            <Text x="344" y="724" sizingValue="autoWidth" originX="0" originY="0.5" name="V_A1"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:924"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:924" text="3.4V" name="R"/></Text>
+            <Text x="344" y="756" sizingValue="autoWidth" originX="0" originY="0.5" name="V_A0"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:925"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:925" text="3.0V" name="R"/></Text>
+            <Text x="378" y="552" sizingValue="autoWidth" originX="1" originY="0" name="V_Badge"><TextStylePaint fontSize="12" fontAssetId="0:401" name="S" id="0:926"><Fill name="F"><SolidColor colorValue="FFA78BFA" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:926" text="Voltage (V)" name="R"/></Text>
+        </Node>
+
+        <!-- GRAPH 4: BATTERY TEMPERATURE (°C) — Amber -->
+        <Node opacity="0" name="ChartTempGroup" id="0:930">
+            <Shape x="334" y="695" name="TempNowDot">
+                <DataBindContext sourcePathIds="0:200-0:222" propertyKey="14" converterId="0:332"/>
+                <Ellipse width="11" height="11" originX="0.5" originY="0.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+                <Stroke thickness="2.8" name="S"><SolidColor colorValue="FFFB923C" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="TempCurveLine">
+                <PointsPath isClosed="false" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="716"/><StraightVertex x="96" y="710"/><StraightVertex x="154" y="700"/>
+                    <StraightVertex x="216" y="692"/><StraightVertex x="278" y="690"/>
+                    <StraightVertex x="334" y="695"><DataBindContext sourcePathIds="0:200-0:222" propertyKey="25" converterId="0:332"/></StraightVertex>
+                </PointsPath>
+                <Stroke thickness="2.5" cap="round" join="round" name="S"><SolidColor colorValue="FFFB923C" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="TempCurveArea">
+                <PointsPath isClosed="true" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="716"/><StraightVertex x="96" y="710"/><StraightVertex x="154" y="700"/>
+                    <StraightVertex x="216" y="692"/><StraightVertex x="278" y="690"/>
+                    <StraightVertex x="334" y="695"><DataBindContext sourcePathIds="0:200-0:222" propertyKey="25" converterId="0:332"/></StraightVertex>
+                    <StraightVertex x="334" y="756"/><StraightVertex x="42" y="756"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startX="0" startY="628" endX="0" endY="756" name="G"><GradientStop colorValue="55FB923C" position="0"/><GradientStop colorValue="05FB923C" position="1"/></LinearGradient></Fill>
+            </Shape>
+            <Text x="344" y="628" sizingValue="autoWidth" originX="0" originY="0.5" name="T_A4"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:931"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:931" text="55°C" name="R"/></Text>
+            <Text x="344" y="660" sizingValue="autoWidth" originX="0" originY="0.5" name="T_A3"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:932"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:932" text="45°C" name="R"/></Text>
+            <Text x="344" y="692" sizingValue="autoWidth" originX="0" originY="0.5" name="T_A2"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:933"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:933" text="35°C" name="R"/></Text>
+            <Text x="344" y="724" sizingValue="autoWidth" originX="0" originY="0.5" name="T_A1"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:934"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:934" text="25°C" name="R"/></Text>
+            <Text x="344" y="756" sizingValue="autoWidth" originX="0" originY="0.5" name="T_A0"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:935"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:935" text="15°C" name="R"/></Text>
+            <Text x="378" y="552" sizingValue="autoWidth" originX="1" originY="0" name="T_Badge"><TextStylePaint fontSize="12" fontAssetId="0:401" name="S" id="0:936"><Fill name="F"><SolidColor colorValue="FFFB923C" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:936" text="Temperature (°C)" name="R"/></Text>
+        </Node>
+
+        <!-- GRAPH 5: BATTERY POWER (W) — Emerald -->
+        <Node opacity="0" name="ChartPowerGroup" id="0:940">
+            <Shape x="334" y="690" name="PowerNowDot">
+                <DataBindContext sourcePathIds="0:200-0:223" propertyKey="14" converterId="0:333"/>
+                <Ellipse width="11" height="11" originX="0.5" originY="0.5" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+                <Stroke thickness="2.8" name="S"><SolidColor colorValue="FF34D399" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="PowerCurveLine">
+                <PointsPath isClosed="false" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="736"/><StraightVertex x="96" y="722"/><StraightVertex x="154" y="682"/>
+                    <StraightVertex x="216" y="672"/><StraightVertex x="278" y="684"/>
+                    <StraightVertex x="334" y="690"><DataBindContext sourcePathIds="0:200-0:223" propertyKey="25" converterId="0:333"/></StraightVertex>
+                </PointsPath>
+                <Stroke thickness="2.5" cap="round" join="round" name="S"><SolidColor colorValue="FF34D399" name="C"/></Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="PowerCurveArea">
+                <PointsPath isClosed="true" isClockwise="true" name="P">
+                    <StraightVertex x="42" y="736"/><StraightVertex x="96" y="722"/><StraightVertex x="154" y="682"/>
+                    <StraightVertex x="216" y="672"/><StraightVertex x="278" y="684"/>
+                    <StraightVertex x="334" y="690"><DataBindContext sourcePathIds="0:200-0:223" propertyKey="25" converterId="0:333"/></StraightVertex>
+                    <StraightVertex x="334" y="756"/><StraightVertex x="42" y="756"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startX="0" startY="628" endX="0" endY="756" name="G"><GradientStop colorValue="5534D399" position="0"/><GradientStop colorValue="0534D399" position="1"/></LinearGradient></Fill>
+            </Shape>
+            <Text x="344" y="628" sizingValue="autoWidth" originX="0" originY="0.5" name="P_A4"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:941"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:941" text="20W" name="R"/></Text>
+            <Text x="344" y="660" sizingValue="autoWidth" originX="0" originY="0.5" name="P_A3"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:942"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:942" text="15W" name="R"/></Text>
+            <Text x="344" y="692" sizingValue="autoWidth" originX="0" originY="0.5" name="P_A2"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:943"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:943" text="10W" name="R"/></Text>
+            <Text x="344" y="724" sizingValue="autoWidth" originX="0" originY="0.5" name="P_A1"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:944"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:944" text="5W" name="R"/></Text>
+            <Text x="344" y="756" sizingValue="autoWidth" originX="0" originY="0.5" name="P_A0"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:945"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:945" text="0W" name="R"/></Text>
+            <Text x="378" y="552" sizingValue="autoWidth" originX="1" originY="0" name="P_Badge"><TextStylePaint fontSize="12" fontAssetId="0:401" name="S" id="0:946"><Fill name="F"><SolidColor colorValue="FF34D399" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:946" text="Power (W)" name="R"/></Text>
+        </Node>
+
+        <!-- Shared Horizontal Gridlines & Bottom Time Axis -->
+        <Shape x="188" y="628" name="Grid100"><Rectangle width="292" height="1" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="18FFFFFF" name="C"/></Fill></Shape>
+        <Shape x="188" y="660" name="Grid75"><Rectangle width="292" height="1" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="18FFFFFF" name="C"/></Fill></Shape>
+        <Shape x="188" y="692" name="Grid50"><Rectangle width="292" height="1" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="18FFFFFF" name="C"/></Fill></Shape>
+        <Shape x="188" y="724" name="Grid25"><Rectangle width="292" height="1" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="18FFFFFF" name="C"/></Fill></Shape>
+        <Shape x="188" y="756" name="Grid0"><Rectangle width="292" height="1" originX="0.5" originY="0.5" name="P"/><Fill name="F"><SolidColor colorValue="24FFFFFF" name="C"/></Fill></Shape>
+
+        <Text x="42" y="776" sizingValue="autoWidth" originX="0" originY="0.5" name="Time14"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:815"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:815" text="14" name="R"/></Text>
+        <Text x="188" y="776" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Time17"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:816"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:816" text="17" name="R"/></Text>
+        <Text x="334" y="776" sizingValue="autoWidth" originX="1" originY="0.5" name="TimeNow"><TextStylePaint fontSize="11" fontAssetId="0:402" name="S" id="0:817"><Fill name="F"><SolidColor colorValue="FF7A7A80" name="C"/></Fill></TextStylePaint><TextValueRun styleId="0:817" text="Now" name="R"/></Text>
+
+        <!-- Chart Card Shared Header -->
+        <Text x="42" y="552" sizingValue="autoWidth" name="ActiveTitle">
+            <TextStylePaint fontSize="13" fontAssetId="0:400" name="S" id="0:822"><Fill name="F"><SolidColor colorValue="FF8E8E93" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:822" text="Active" name="R"/>
+        </Text>
+        <Text x="42" y="574" sizingValue="autoWidth" name="ActiveTimeReadout">
+            <TextStylePaint fontSize="21" fontAssetId="0:401" name="S" id="0:823"><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:823" text="5 hrs 37 mins" name="R"><DataBindContext sourcePathIds="0:200-0:226" propertyKey="268"/></TextValueRun>
+        </Text>
+        <Text x="378" y="576" sizingValue="autoWidth" originX="1" originY="0" name="TapHint">
+            <TextStylePaint fontSize="11" fontAssetId="0:400" name="S" id="0:824"><Fill name="F"><SolidColor colorValue="FF6E6E74" name="C"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:824" text="Tap any card to switch" name="R"/>
+        </Text>
+
+        <Shape x="210" y="667" name="ChartCard">
+            <Rectangle width="380" height="266" originX="0.5" originY="0.5" cornerRadiusTL="28" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF161618" name="C"/></Fill>
+        </Shape>
+
+        <!-- OLED Dark Dashboard Background -->
+        <Shape x="210" y="410" name="DashboardBg">
+            <Rectangle width="420" height="820" originX="0.5" originY="0.5" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF0A0A0C" name="C"/></Fill>
+        </Shape>
+
+        <!-- ============================================================ -->
+        <!-- STATE MACHINE: BATTERY MODE + INTERACTIVE CHART SELECTION    -->
+        <!-- ============================================================ -->
+        <StateMachine name="BatteryStateMachine" id="0:100">
+            <!-- Click Listeners for all 5 interactive cards -->
+            <StateMachineListenerSingle targetId="0:950" listenerTypeValue="click" name="ClickHero" id="0:140">
+                <ListenerViewModelChange>
+                    <BindablePropertyEnum propertyValue="0:511">
+                        <DataBindContext sourcePathIds="0:200-0:215" propertyKey="637" direction="true"/>
+                    </BindablePropertyEnum>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:951" listenerTypeValue="click" name="ClickCurrent" id="0:141">
+                <ListenerViewModelChange>
+                    <BindablePropertyEnum propertyValue="0:512">
+                        <DataBindContext sourcePathIds="0:200-0:215" propertyKey="637" direction="true"/>
+                    </BindablePropertyEnum>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:952" listenerTypeValue="click" name="ClickVoltage" id="0:142">
+                <ListenerViewModelChange>
+                    <BindablePropertyEnum propertyValue="0:513">
+                        <DataBindContext sourcePathIds="0:200-0:215" propertyKey="637" direction="true"/>
+                    </BindablePropertyEnum>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:953" listenerTypeValue="click" name="ClickTemp" id="0:143">
+                <ListenerViewModelChange>
+                    <BindablePropertyEnum propertyValue="0:514">
+                        <DataBindContext sourcePathIds="0:200-0:215" propertyKey="637" direction="true"/>
+                    </BindablePropertyEnum>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:954" listenerTypeValue="click" name="ClickPower" id="0:144">
+                <ListenerViewModelChange>
+                    <BindablePropertyEnum propertyValue="0:515">
+                        <DataBindContext sourcePathIds="0:200-0:215" propertyKey="637" direction="true"/>
+                    </BindablePropertyEnum>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <!-- Layer 1: Battery Mode (charging / discharging / low / full / empty) -->
+            <StateMachineLayer name="BatteryModeLayer" id="0:101">
+                <AnyState x="40" y="-140">
+                    <StateTransition stateToId="0:110" duration="300"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:501"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:111" duration="300"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:502"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:112" duration="300"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:503"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:113" duration="300"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:504"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:114" duration="300"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:505"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <ExitState x="520" y="-140"/>
+                <EntryState x="40" y="100">
+                    <StateTransition stateToId="0:110"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:501"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:111"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:502"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:112"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:503"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:113"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:504"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:114"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:211" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:505"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:110"/>
+                </EntryState>
+                <AnimationState x="260" y="-40" animationId="0:120" id="0:110"/>
+                <AnimationState x="260" y="40" animationId="0:121" id="0:111"/>
+                <AnimationState x="260" y="120" animationId="0:122" id="0:112"/>
+                <AnimationState x="260" y="200" animationId="0:123" id="0:113"/>
+                <AnimationState x="260" y="280" animationId="0:124" id="0:114"/>
+            </StateMachineLayer>
+
+            <!-- Layer 2: Interactive Chart Metric Selection (battery / current / voltage / temp / power) -->
+            <StateMachineLayer name="ChartSelectionLayer" id="0:102">
+                <AnyState x="40" y="-140">
+                    <StateTransition stateToId="0:150" duration="220"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:511"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:151" duration="220"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:512"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:152" duration="220"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:513"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:153" duration="220"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:514"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:154" duration="220"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:515"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <ExitState x="520" y="-140"/>
+                <EntryState x="40" y="100">
+                    <StateTransition stateToId="0:150"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:511"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:151"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:512"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:152"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:513"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:153"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:514"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:154"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:200-0:215" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:515"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:150"/>
+                </EntryState>
+                <AnimationState x="260" y="-40" animationId="0:160" id="0:150"/>
+                <AnimationState x="260" y="40" animationId="0:161" id="0:151"/>
+                <AnimationState x="260" y="120" animationId="0:162" id="0:152"/>
+                <AnimationState x="260" y="200" animationId="0:163" id="0:153"/>
+                <AnimationState x="260" y="280" animationId="0:164" id="0:154"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- Battery Mode Animations -->
+        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Charging" id="0:120">
+            <KeyedObject objectId="0:48"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFF3F3F6" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:52"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFDCDCE0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:29"><KeyedProperty propertyKey="37"><KeyFrameColor value="FF7A7A80" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:22"><KeyedProperty propertyKey="13"><KeyFrameDouble value="68" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:801"><KeyedProperty propertyKey="37"><KeyFrameColor value="FF22C55E" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:42"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.78" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.78" frame="120" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:60"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:62"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:64"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:20"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.65" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.65" frame="120" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:66"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:67"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="oneShot" fps="60" duration="30" name="Discharging" id="0:121">
+            <KeyedObject objectId="0:48"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFE6E6EA" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:52"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFC8C8CE" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:29"><KeyedProperty propertyKey="37"><KeyFrameColor value="FF7A7A80" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:22"><KeyedProperty propertyKey="13"><KeyFrameDouble value="42" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:801"><KeyedProperty propertyKey="37"><KeyFrameColor value="FF3B82F6" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:42"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.42" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:60"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:62"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:64"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:20"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:66"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:67"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="loop" fps="60" duration="72" name="Low" id="0:122">
+            <KeyedObject objectId="0:48"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF524A" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:52"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFFB4B0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:29"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF6B63" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:22"><KeyedProperty propertyKey="13"><KeyFrameDouble value="66" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:801"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF524A" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:42"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:60"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.6" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.6" frame="72" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:62"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:64"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.28" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:20"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:66"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:67"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.55" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.55" frame="72" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="oneShot" fps="60" duration="30" name="Full" id="0:123">
+            <KeyedObject objectId="0:48"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFEAFDF2" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:52"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFAEDFC3" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:29"><KeyedProperty propertyKey="37"><KeyFrameColor value="FF34D399" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:22"><KeyedProperty propertyKey="13"><KeyFrameDouble value="68" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:801"><KeyedProperty propertyKey="37"><KeyFrameColor value="FF34D399" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:42"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:60"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:62"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.88" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:64"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:20"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:66"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:67"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="loop" fps="60" duration="90" name="Empty" id="0:124">
+            <KeyedObject objectId="0:48"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF524A" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:52"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFFB4B0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:29"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF524A" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:22"><KeyedProperty propertyKey="13"><KeyFrameDouble value="66" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:801"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF524A" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:42"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:60"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:62"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:64"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.3" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.85" frame="45" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.3" frame="90" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:20"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:66"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:67"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.45" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="45" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.45" frame="90" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- Chart Selection Animations (crossfade active graph + tile highlight ring) -->
+        <LinearAnimation loopValue="oneShot" fps="60" duration="20" name="ChartBattery" id="0:160">
+            <KeyedObject objectId="0:900"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:910"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:920"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:930"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:940"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:960"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:961"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:962"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:963"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:964"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="oneShot" fps="60" duration="20" name="ChartCurrent" id="0:161">
+            <KeyedObject objectId="0:900"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:910"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:920"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:930"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:940"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:960"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:961"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:962"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:963"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:964"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="oneShot" fps="60" duration="20" name="ChartVoltage" id="0:162">
+            <KeyedObject objectId="0:900"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:910"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:920"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:930"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:940"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:960"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:961"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:962"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:963"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:964"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="oneShot" fps="60" duration="20" name="ChartTemp" id="0:163">
+            <KeyedObject objectId="0:900"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:910"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:920"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:930"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:940"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:960"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:961"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:962"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:963"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:964"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="oneShot" fps="60" duration="20" name="ChartPower" id="0:164">
+            <KeyedObject objectId="0:900"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:910"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:920"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:930"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:940"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:960"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:961"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:962"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:963"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:964"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- Custom Enums -->
+    <DataEnumCustom name="BatteryState" id="0:500">
+        <DataEnumValue key="charging" value="Charging" id="0:501"/>
+        <DataEnumValue key="discharging" value="Discharging" id="0:502"/>
+        <DataEnumValue key="low" value="Low" id="0:503"/>
+        <DataEnumValue key="full" value="Full" id="0:504"/>
+        <DataEnumValue key="empty" value="Empty" id="0:505"/>
+    </DataEnumCustom>
+
+    <DataEnumCustom name="ChartMetric" id="0:510">
+        <DataEnumValue key="battery" value="Battery" id="0:511"/>
+        <DataEnumValue key="current" value="Current" id="0:512"/>
+        <DataEnumValue key="voltage" value="Voltage" id="0:513"/>
+        <DataEnumValue key="temp" value="Temperature" id="0:514"/>
+        <DataEnumValue key="power" value="Power" id="0:515"/>
+    </DataEnumCustom>
+
+    <!-- ViewModel: Full Interactive Battery Telemetry API -->
+    <ViewModel defaultInstanceId="0:201" name="BatteryIndicator" id="0:200">
+        <ViewModelPropertyNumber name="level" id="0:210"/>
+        <ViewModelPropertyEnumCustom enumId="0:500" name="state" id="0:211"/>
+        <ViewModelPropertyString name="statusText" id="0:212"/>
+        <ViewModelPropertyString name="detailText" id="0:213"/>
+        <ViewModelPropertyEnumCustom enumId="0:510" name="selectedChart" id="0:215"/>
+        <ViewModelPropertyNumber name="currentMa" id="0:220"/>
+        <ViewModelPropertyNumber name="voltageV" id="0:221"/>
+        <ViewModelPropertyNumber name="tempC" id="0:222"/>
+        <ViewModelPropertyNumber name="powerW" id="0:223"/>
+        <ViewModelPropertyNumber name="healthPercent" id="0:224"/>
+        <ViewModelPropertyNumber name="cycleCount" id="0:225"/>
+        <ViewModelPropertyString name="activeTimeText" id="0:226"/>
+
+        <ViewModelInstance exports="true" name="Default" id="0:201">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:210"/>
+            <ViewModelInstanceEnum propertyValue="0:501" viewModelPropertyId="0:211"/>
+            <ViewModelInstanceString propertyValue="Connecting..." viewModelPropertyId="0:212"/>
+            <ViewModelInstanceString propertyValue="waiting for the board" viewModelPropertyId="0:213"/>
+            <ViewModelInstanceEnum propertyValue="0:511" viewModelPropertyId="0:215"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:220"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:221"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:222"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:223"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:224"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:225"/>
+            <ViewModelInstanceString propertyValue="--" viewModelPropertyId="0:226"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- Horizontal Battery Converters -->
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="0" maxOutput="336" clampLower="true" clampUpper="true" name="LevelToWidth" id="0:301"/>
+    <DataConverterInterpolator duration="0.35" interpolationType="linear" name="SmoothTransition" id="0:302"/>
+    <DataConverterGroup name="SmoothLevelToWidth" id="0:303"><DataConverterGroupItem converterId="0:301"/><DataConverterGroupItem converterId="0:302"/></DataConverterGroup>
+
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="42" maxOutput="210" clampLower="true" clampUpper="true" name="LevelToPillX" id="0:304"/>
+    <DataConverterInterpolator duration="0.35" interpolationType="linear" name="SmoothPillTransition" id="0:307"/>
+    <DataConverterGroup name="SmoothLevelToPillX" id="0:308"><DataConverterGroupItem converterId="0:304"/><DataConverterGroupItem converterId="0:307"/></DataConverterGroup>
+
+    <DataConverterRangeMapper minInput="8" maxInput="18" minOutput="0" maxOutput="1" clampLower="true" clampUpper="true" name="LevelToPillOpacity" id="0:305"/>
+    <DataConverterInterpolator duration="0.35" interpolationType="linear" name="SmoothPillOpacity" id="0:310"/>
+    <DataConverterGroup name="SmoothLevelToPillOpacity" id="0:311"><DataConverterGroupItem converterId="0:305"/><DataConverterGroupItem converterId="0:310"/></DataConverterGroup>
+
+    <DataConverterRangeMapper minInput="0" maxInput="12" minOutput="0" maxOutput="1" clampLower="true" clampUpper="true" name="LevelToGlowOpacity" id="0:309"/>
+    <DataConverterInterpolator duration="0.35" interpolationType="linear" name="SmoothGlowOpacity" id="0:315"/>
+    <DataConverterGroup name="SmoothLevelToGlowOpacity" id="0:312"><DataConverterGroupItem converterId="0:309"/><DataConverterGroupItem converterId="0:315"/></DataConverterGroup>
+
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="0" maxOutput="100" clampLower="true" clampUpper="true" name="ClampPercent" id="0:313"/>
+    <DataConverterToString round="true" decimals="0" name="IntToString" id="0:306"/>
+    <DataConverterGroup name="ClampedPercentString" id="0:314"><DataConverterGroupItem converterId="0:313"/><DataConverterGroupItem converterId="0:306"/></DataConverterGroup>
+
+    <!-- Telemetry & Live Multi-Chart Converters -->
+    <DataConverterRangeMapper minInput="0" maxInput="5000" minOutput="0" maxOutput="136" clampLower="true" clampUpper="true" name="CurrentToWidth" id="0:320"/>
+    <DataConverterRangeMapper minInput="3.0" maxInput="4.5" minOutput="0" maxOutput="136" clampLower="true" clampUpper="true" name="VoltageToWidth" id="0:321"/>
+    <DataConverterRangeMapper minInput="15" maxInput="55" minOutput="0" maxOutput="136" clampLower="true" clampUpper="true" name="TempToWidth" id="0:322"/>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="0" maxOutput="136" clampLower="true" clampUpper="true" name="HealthToWidth" id="0:323"/>
+
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="756" maxOutput="628" clampLower="true" clampUpper="true" name="LevelToChartY" id="0:324"/>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="696" maxOutput="634" clampLower="true" clampUpper="true" name="LevelToChartMid1Y" id="0:327"/>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="728" maxOutput="631" clampLower="true" clampUpper="true" name="LevelToChartMid2Y" id="0:328"/>
+    <DataConverterRangeMapper minInput="0" maxInput="5000" minOutput="756" maxOutput="628" clampLower="true" clampUpper="true" name="CurrentToChartY" id="0:330"/>
+    <DataConverterRangeMapper minInput="3.0" maxInput="4.5" minOutput="756" maxOutput="628" clampLower="true" clampUpper="true" name="VoltageToChartY" id="0:331"/>
+    <DataConverterRangeMapper minInput="15" maxInput="55" minOutput="756" maxOutput="628" clampLower="true" clampUpper="true" name="TempToChartY" id="0:332"/>
+    <DataConverterRangeMapper minInput="0" maxInput="20" minOutput="756" maxOutput="628" clampLower="true" clampUpper="true" name="PowerToChartY" id="0:333"/>
+
+    <DataConverterToString round="true" trailingZeros="true" decimals="2" name="TwoDecimalString" id="0:325"/>
+    <DataConverterToString round="true" trailingZeros="true" decimals="1" name="OneDecimalString" id="0:326"/>
+
+    <!-- Embedded Fonts -->
+    <FontAsset file="Inter-Regular.otf" name="InterRegular" id="0:400"/>
+    <FontAsset file="Inter-Medium.otf" name="InterMedium" id="0:401"/>
+    <FontAsset file="NotoSansMono-Regular.ttf" name="NotoSansMono" id="0:402"/>
+</Rive>

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
+    "rive": "rive rive --publish && cp rive/build/battery-indicator.riv src/assets/battery-indicator.riv",
     "preview": "vp preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "lint": "vp lint . --fix",
@@ -28,5 +29,8 @@
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
+  },
+  "dependencies": {
+    "@rive-app/canvas": "^2.61.0"
   }
 }

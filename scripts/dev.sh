@@ -3,8 +3,13 @@
 #
 #   setup               install tooling, create .env, install git hooks
 #   build [cargo args]  build the web app (if any) and the firmware, e.g. build --release
-#   flash [--release]   build, flash and open the serial monitor (ESPFLASH_PORT=COM3 to pick a port)
+#   flash [--release]   build, flash and open the serial monitor (port is auto-detected;
+#                       ESPFLASH_PORT=COM3 pins one)
 #   monitor             serial monitor only
+#   ports               list the serial ports espflash recognises as ESP32 boards
+#   ota [host] [--release[=tag]]   update a running board over Wi-Fi (default host: <project>.local):
+#                       local build, or a published release image
+#   install [tag]       flash a published GitHub release (latest by default) over USB, no build needed
 #   check               what CI runs: fmt, clippy -D warnings, release build
 #   init <name> [owner/repo]   rename the template for your project
 set -euo pipefail
@@ -34,10 +39,41 @@ build_web() {
   (cd "$WEB_DIR" && bun install --frozen-lockfile && bun run build)
 }
 
+# ── release assets ──────────────────────────────────────────────────────────────────────────
+# Download the firmware attached to a GitHub Release into a temp dir and verify its SHA-256.
+# Sets RELEASE_DIR and RELEASE_TAG. Usage: fetch_release [tag]   (default: latest release)
+# Uses `gh` when installed (works for private repos), otherwise plain curl.
+fetch_release() {
+  local tag="${1:-}" repo
+  repo="$(git -C "$ROOT" remote get-url origin 2>/dev/null | sed -E 's#^(https://github.com/|git@github.com:)##; s#\.git$##')"
+  [ -n "$repo" ] || { echo "❌ No GitHub 'origin' remote to read releases from." >&2; exit 1; }
+  RELEASE_DIR="$(mktemp -d)"
+  if command -v gh >/dev/null 2>&1; then
+    echo "⬇️  Downloading ${tag:-latest} release of $repo"
+    gh release download ${tag:+"$tag"} --repo "$repo" --dir "$RELEASE_DIR" --pattern "$PROJECT-*" --pattern SHA256SUMS.txt
+  else
+    need curl "Install curl (or the GitHub CLI: https://cli.github.com)"
+    local api="https://api.github.com/repos/$repo/releases/${tag:+tags/$tag}${tag:-latest}"
+    local json; json="$(curl -fsS "$api")" || { echo "❌ No release found at $api" >&2; exit 1; }
+    tag="$(printf '%s' "$json" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1)"
+    echo "⬇️  Downloading $tag release of $repo"
+    local f
+    for f in "$PROJECT-$tag.bin" "$PROJECT-$tag.ota.bin" SHA256SUMS.txt; do
+      curl -fsSL -o "$RELEASE_DIR/$f" "https://github.com/$repo/releases/download/$tag/$f"
+    done
+  fi
+  RELEASE_TAG="$(ls "$RELEASE_DIR" | sed -n "s/^$PROJECT-\(.*\)\.bin\$/\1/p" | grep -v '\.ota$' | head -n1)"
+  [ -n "$RELEASE_TAG" ] || { echo "❌ The release has no $PROJECT-<tag>.bin asset." >&2; exit 1; }
+  # Check only the files that were downloaded (the .elf is not needed to flash).
+  (cd "$RELEASE_DIR" && for f in "$PROJECT"-*; do grep -F " $f" SHA256SUMS.txt; done | sha256sum -c - >/dev/null) \
+    || { echo "❌ SHA-256 mismatch: refusing to flash." >&2; exit 1; }
+  echo "✅ Verified $PROJECT $RELEASE_TAG"
+}
+
 cmd_setup() {
   need rustup "Install Rust from https://rustup.rs"
   need cargo  "Install Rust from https://rustup.rs"
-  local pair bin pkg
+  local pair bin pkg token
   for pair in espup:espup ldproxy:ldproxy espflash:espflash cog:cocogitto; do
     bin="${pair%%:*}"; pkg="${pair##*:}"
     command -v "$bin" >/dev/null 2>&1 || { echo "📦 Installing $bin..."; cargo install "$pkg" --locked; }
@@ -49,7 +85,13 @@ cmd_setup() {
   fi
   command -v gitleaks >/dev/null 2>&1 || echo "⚠️  gitleaks not found (optional, used by pre-commit): winget install gitleaks | brew install gitleaks"
   if [ -d "$WEB_DIR" ] && ! command -v bun >/dev/null 2>&1; then echo "⚠️  bun not found (needed for web/): https://bun.sh"; fi
-  [ -f "$ROOT/.env" ] || { cp "$ROOT/.env.example" "$ROOT/.env"; echo "📝 Created .env from .env.example, edit it."; }
+  if [ ! -f "$ROOT/.env" ]; then
+    cp "$ROOT/.env.example" "$ROOT/.env"
+    # Random per-project OTA secret instead of the public placeholder.
+    token="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+    sed -i "s/^OTA_TOKEN=change-me$/OTA_TOKEN=$token/" "$ROOT/.env"
+    echo "📝 Created .env from .env.example (with a random OTA_TOKEN), edit the rest."
+  fi
   echo "🪝 Installing git hooks (cargo-husky)..."
   (cd "$ROOT" && cargo test --quiet)
   echo "✅ Setup complete. Next: scripts/dev.sh flash"
@@ -68,13 +110,62 @@ cmd_flash() {
   for arg in "$@"; do [ "$arg" = "--release" ] && profile=release; done
   cmd_build "$@"
   echo "⚡ Flashing to hardware..."
-  espflash flash --monitor "$TARGET_DIR/$TARGET_TRIPLE/$profile/$PROJECT"
+  # No --port: espflash picks the board by USB id (CP210x, CH340/CH9102, FTDI, native USB) and asks
+  # if several are connected.
+  espflash flash --monitor --partition-table "$FIRMWARE_DIR/partitions.csv" "$TARGET_DIR/$TARGET_TRIPLE/$profile/$PROJECT"
 }
 
 cmd_monitor() {
   need espflash "Run scripts/dev.sh setup"
   echo "🔍 Connecting to serial monitor (Ctrl+C to quit)..."
   espflash monitor
+}
+
+cmd_ports() {
+  need espflash "Run scripts/dev.sh setup"
+  espflash list-ports
+}
+
+# Over-the-air update: build, make an app-only image, POST it to the running board.
+# Flash the merged image (bootloader + partitions + app) of a published release over USB.
+cmd_install() {
+  need espflash "Run scripts/dev.sh setup"
+  fetch_release "${1:-}"
+  echo "⚡ Flashing $PROJECT $RELEASE_TAG..."
+  espflash write-bin 0x0 "$RELEASE_DIR/$PROJECT-$RELEASE_TAG.bin"
+  espflash monitor
+}
+
+cmd_ota() {
+  need espflash "Run scripts/dev.sh setup"
+  need curl "Install curl"
+  local host="$PROJECT.local" token image from_release=0 tag="" arg
+  for arg in "$@"; do
+    case "$arg" in
+      --release) from_release=1 ;;
+      --release=*) from_release=1; tag="${arg#--release=}" ;;
+      *) host="$arg" ;;
+    esac
+  done
+  token="${OTA_TOKEN:-$(sed -n 's/^OTA_TOKEN=//p' "$ROOT/.env" 2>/dev/null | head -n1 | tr -d "\"'\r")}"
+  if [ -z "$token" ] || [ "$token" = "change-me" ]; then
+    echo "❌ OTA_TOKEN is empty or the placeholder. Run scripts/dev.sh setup (or set it in .env), flash once over USB, then retry." >&2
+    exit 1
+  fi
+  if [ "$from_release" = 1 ]; then
+    fetch_release "$tag"
+    image="$RELEASE_DIR/$PROJECT-$RELEASE_TAG.ota.bin"
+  else
+    cmd_build --release
+    image="$TARGET_DIR/$TARGET_TRIPLE/release/$PROJECT.ota.bin"
+    espflash save-image --chip "${CHIP:-esp32}" --partition-table "$FIRMWARE_DIR/partitions.csv" \
+      "$TARGET_DIR/$TARGET_TRIPLE/release/$PROJECT" "$image"
+  fi
+  echo "📡 Uploading $(wc -c < "$image") bytes to http://$host/api/ota"
+  curl --fail-with-body -sS -X POST -H "X-OTA-Token: $token" -H "Content-Type: application/octet-stream" \
+    --data-binary @"$image" "http://$host/api/ota"
+  echo
+  echo "✅ Board is rebooting into the new firmware."
 }
 
 cmd_check() {
@@ -97,7 +188,7 @@ cmd_check() {
 cmd_init() {
   local name="${1:?usage: scripts/dev.sh init <project-name> [owner/repo]}" repo="${2:-}"
   local old="iotemplate" old_repo="shba007/iotemplate" files f
-  [[ "$name" =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "❌ name must be lowercase letters, digits, - or _" >&2; exit 1; }
+  [[ "$name" =~ ^[a-z][a-z0-9-]*$ ]] || { echo "❌ name must be lowercase letters, digits or - (it becomes the mDNS hostname)" >&2; exit 1; }
 
   files=$(cd "$ROOT" && git ls-files 2>/dev/null | grep -vE '\.(png|webp|jpg|ico)$|(^|/)Cargo\.lock$' || true)
   [ -n "$files" ] || files=$(cd "$ROOT" && find . -type f -not -path './.git/*' -not -path '*/target/*' -not -path '*/node_modules/*' -not -path '*/dist/*' | sed 's|^\./||' | grep -vE '\.(png|webp|jpg|ico)$|(^|/)Cargo\.lock$')
@@ -122,6 +213,6 @@ cmd_init() {
 command="${1:-}"
 [ $# -gt 0 ] && shift
 case "$command" in
-  setup|build|flash|monitor|check|init) "cmd_$command" "$@" ;;
-  *) sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; [ -z "$command" ] || exit 1 ;;
+  setup|build|flash|monitor|ports|ota|install|check|init) "cmd_$command" "$@" ;;
+  *) sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; [ -z "$command" ] || exit 1 ;;
 esac

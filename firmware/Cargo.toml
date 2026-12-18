@@ -1,16 +1,17 @@
 [package]
-name = "battery-monitor"
+name = "battery-gauge"
 version = "0.1.0"
 authors = ["Shirsendu Bairagi <shirsendu2001@gmail.com>"]
 edition = "2021"
 resolver = "2"
 rust-version = "1.82"
 
-# Standalone workspace: keeps this crate independent of the host-side root workspace.
+# Standalone workspace: keeps this crate independent of the host-side root workspace.repository = "https://github.com/shba007/battery-gauge"
+
 [workspace]
 
 [[bin]]
-name = "battery-monitor"
+name = "battery-gauge"
 harness = false # do not use the built-in cargo test harness -> resolve rust-analyzer errors
 
 [profile.release]
@@ -22,9 +23,13 @@ opt-level = "z"
 
 [dependencies]
 log = "0.4"
-esp-idf-svc = { version = "0.54", features = ["critical-section", "embassy-time-driver", "embassy-sync", "std", "binstart"] }
-# Remove `generic-queue-8` if you plan to use `embassy-time` WITH `embassy-executor`
-embassy-time = { version = "0.5", features = ["generic-queue-8"] }
+anyhow = "1"
+serde_json = "1"
+esp-idf-svc = { version = "0.54", features = ["critical-section", "std", "binstart"] }
 
 [build-dependencies]
 embuild = "0.33"
+
+# Managed ESP-IDF component that provides mDNS (<crate name>.local).
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/mdns", version = "^1.4" }

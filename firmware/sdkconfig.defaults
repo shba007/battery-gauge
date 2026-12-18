@@ -12,3 +12,6 @@ CONFIG_FREERTOS_IDLE_TASK_STACKSIZE=4096
 CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=4096
 
 CONFIG_HTTPD_WS_SUPPORT=y
+
+# Browsers send big Cookie headers (every localhost dev app shares them); the default 512 gives 431.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=4096

@@ -15,6 +15,9 @@ fi
 # 2. Frontend: type-check every web/ app that has staged changes.
 for webdir in $(git diff --cached --name-only | sed -n 's#^\(\(.*/\)\{0,1\}web\)/.*#\1#p' | sort -u); do
   if [ -f "$webdir/package.json" ] && command -v bun >/dev/null 2>&1; then
+    # A fresh clone has no node_modules yet: install from the lockfile first.
+    [ -d "$webdir/node_modules" ] || (cd "$webdir" && bun install --frozen-lockfile) ||
+      { echo "❌ bun install failed in $webdir"; exit 1; }
     echo "🌐 type-check $webdir"
     (cd "$webdir" && bun run check) || { echo "❌ Type errors in $webdir"; exit 1; }
   fi
